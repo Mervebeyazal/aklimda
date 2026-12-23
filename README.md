@@ -70,7 +70,7 @@ Model HTML ya da kod üretmez. Katalogdan bir tür seçer ve alanlarını doldur
 |---|---|---|
 | `npm test` | 30 niyetlik golden set, metamorfik testler, 2000 rastgele ızgara işlemi, API hata yolları | 52/52 |
 | `npm run e2e` | Z1–Z7 ve Z9'un tarayıcıda denenmesi, 3 ekran görüntüsü karşılaştırması | 20/20 |
-| `npm run eval` | Aynı golden set gerçek modelde | henüz çalıştırılmadı |
+| `npm run eval` | Aynı golden set gerçek modelde | tür 29/30, alanlar 28/30 ([ayrıntı](docs/AI_DEGERLENDIRME.md)) |
 
 Tarayıcı testlerinden önce bir kez `npx playwright install chromium` gerekir. Ayrıntılar: [docs/TEST_RAPORU.md](docs/TEST_RAPORU.md) · Kabul ölçütleri: [SPEC.md](SPEC.md)
 
@@ -81,7 +81,7 @@ Tarayıcı testlerinden önce bir kez `npx playwright install chromium` gerekir.
 
 ## Maliyet
 
-Niyet başına bir model çağrısı yapılır (yanıt bozuksa bir kez daha). Tahmin: yaklaşık 1.200 girdi ve 300 çıktı token'ı. Groq'un `gpt-oss-120b` fiyatıyla (milyon token başına 0,15 $ girdi, 0,60 $ çıktı) niyet başına yaklaşık 0,0004 $. `npm run eval` gerçek ortalama token sayısını ölçer. Hava servisi anahtar istemez.
+Niyet başına bir model çağrısı yapılır (yanıt bozuksa bir kez daha). Ölçülen ortalama: istek başına yaklaşık 912 token (girdi ve çıktı toplamı). Groq'un `gpt-oss-120b` fiyatıyla (milyon token başına 0,15 $ girdi, 0,60 $ çıktı) niyet başına 0,001 $'ın altında. Ücretsiz planda ücret alınmaz, sınır aşılırsa yerel kurallar devreye girer. Hava servisi anahtar istemez.
 
 ## İş modeli fikri
 

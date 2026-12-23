@@ -6,7 +6,7 @@
 |---|---|
 | Birim, golden, metamorfik, API (`npm test`) | 52/52 |
 | Tarayıcı ve ekran görüntüsü (`npm run e2e`) | 20/20 |
-| Gerçek model (`npm run eval`) | Çalıştırılmadı |
+| Gerçek model (golden set, canlı site) | Tür 29/30, alanlar 28/30 ([ayrıntı](AI_DEGERLENDIRME.md)) |
 | Sesle giriş | Denenmedi |
 | Canlı hava verisi | Denenmedi; testler sabit yanıt kullanır |
 
