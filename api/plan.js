@@ -40,12 +40,14 @@ const config = () => ({
   model: process.env.LLM_MODEL || 'openai/gpt-oss-120b',
 });
 
-async function call(c, user) {
+const usable = (o) => o && typeof o === 'object' && (o.op !== 'create' || TYPES.includes(o.box?.type));
+
+async function call(c, user, seed = 42) {
   const r = await fetch(c.url + '/chat/completions', {
     method: 'POST',
     headers: { Authorization: `Bearer ${c.key}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      model: c.model, temperature: 0, seed: 42, max_tokens: 1500,
+      model: c.model, temperature: 0, seed, max_tokens: 1500,
       ...(c.model.includes('gpt-oss') && { reasoning_effort: 'low' }),
       response_format: { type: 'json_object' },
       messages: [{ role: 'system', content: SYSTEM }, { role: 'user', content: user }],
@@ -56,7 +58,11 @@ async function call(c, user) {
   const body = await r.json();
   try {
     const plan = JSON.parse(body.choices[0].message.content);
-    if (Array.isArray(plan.ops) && plan.ops.every((o) => o && typeof o === 'object' && (o.op !== 'create' || TYPES.includes(o.box?.type)))) return { plan, usage: body.usage };
+    if (Array.isArray(plan.ops)) {
+      const ops = plan.ops.filter(usable);
+      // Tek bir bozuk kutu bütün planı düşürmez; hiç sağlam işlem kalmadıysa yeniden denenir.
+      if (ops.length || !plan.ops.length) return { plan: { ...plan, ops }, usage: body.usage };
+    }
   } catch { /* bozuk JSON: aşağıda bir kez daha denenir */ }
   return { status: 422 };
 }
@@ -74,7 +80,7 @@ export default async function handler(req, res) {
   if (user.length > 30_000) return res.status(413).json({ error: 'tuval çok büyük' });
   try {
     let out = await call(c, user);
-    if (out.status === 422 || out.status === 400) out = await call(c, user);
+    if (out.status === 422 || out.status === 400) out = await call(c, user, 43);
     if (out.plan) return res.status(200).json({ ops: out.plan.ops, say: typeof out.plan.say === 'string' ? out.plan.say : '', usage: out.usage });
     return res.status(out.status === 429 ? 429 : 502).json({ error: 'model yanıtı kullanılamadı' });
   } catch {

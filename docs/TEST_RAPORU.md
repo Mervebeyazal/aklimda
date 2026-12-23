@@ -4,7 +4,7 @@
 
 | Katman | Sonuç |
 |---|---|
-| Birim, golden, metamorfik, API (`npm test`) | 51/51 |
+| Birim, golden, metamorfik, API (`npm test`) | 52/52 |
 | Tarayıcı ve ekran görüntüsü (`npm run e2e`) | 20/20 |
 | Gerçek model (`npm run eval`) | Çalıştırılmadı |
 | Sesle giriş | Denenmedi |

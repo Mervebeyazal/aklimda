@@ -68,7 +68,7 @@ Model HTML ya da kod üretmez. Katalogdan bir tür seçer ve alanlarını doldur
 
 | Komut | Kapsam | Sonuç (23 Aralık 2026) |
 |---|---|---|
-| `npm test` | 30 niyetlik golden set, metamorfik testler, 2000 rastgele ızgara işlemi, API hata yolları | 51/51 |
+| `npm test` | 30 niyetlik golden set, metamorfik testler, 2000 rastgele ızgara işlemi, API hata yolları | 52/52 |
 | `npm run e2e` | Z1–Z7 ve Z9'un tarayıcıda denenmesi, 3 ekran görüntüsü karşılaştırması | 20/20 |
 | `npm run eval` | Aynı golden set gerçek modelde | henüz çalıştırılmadı |
 

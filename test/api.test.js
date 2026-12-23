@@ -44,3 +44,9 @@ test('dakikada 20 istekten fazlası reddedilir', async () => {
   assert.equal(last.code, 429);
 });
 test('istem, katalogdaki her türü anlatır', () => { for (const t of TYPES) assert.match(SYSTEM, new RegExp(`\\b${t}:`)); });
+
+test('bir kutu katalog dışıysa yalnızca o atılır, ikinci deneme farklı tohum kullanır', async () => {
+  model('{"ops":[{"op":"create","box":{"type":"takvim"}},{"op":"create","box":{"type":"saat"}}]}');
+  const r = await post({ input: 'plan' }); assert.equal(r.code, 200); assert.deepEqual(r.body.ops.map((o) => o.box.type), ['saat']); assert.equal(sent.length, 1);
+  sent = []; model('{bozuk', good); await post({ input: 'a' }); assert.notEqual(sent[0].body.seed, sent[1].body.seed);
+});
