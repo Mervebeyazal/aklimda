@@ -1,5 +1,5 @@
 import { COLS, CATALOG, EMPTY, MIN, apply, cleanBox, cleanState, place, propose } from './core.js';
-import { localPlan } from './rules.js';
+import { ground, localPlan } from './rules.js';
 import { WIDGETS, h, today } from './widgets.js';
 import * as store from './store.js';
 
@@ -185,7 +185,7 @@ async function intend(input) {
   try {
     plan = await askModel(input, mine.signal);
     if (mine !== busy) return;
-    ops = propose(state, plan, input); mode('Yapay zekâ', 'ai');
+    ops = propose(state, ground(plan, input, today()), input); mode('Yapay zekâ', 'ai');
     if (!ops.length && (!plan?.say || plan.ops?.length)) { warn = 'Yapay zekâdan kullanılamayan bir yanıt geldi, yerel kurallarla denedim. '; plan = null; }
   } catch (e) {
     if (mine !== busy) return;

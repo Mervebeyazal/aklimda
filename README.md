@@ -2,7 +2,7 @@
 
 **Kişisel asistan panosu.** Pano boş başlar. Aklındakini yazar ya da söylersin; Aklımda bunu bir kutuya çevirip sorar, onaylarsan panoda kalır. YZM301 vize bonusu, Kısım 2.
 
-- **Canlı link:** _yayından sonra eklenecek_
+- **Canlı link:** https://aklimda-phi.vercel.app/
 - **Demo videosu:** _yüklenince eklenecek_
 
 | Boş pano | Dolu pano |
@@ -15,7 +15,7 @@
 
 - **Niyetten kutuya:** "Final 15 Ocak geri sayım koy" tek kutu, "Final haftamı planla" birbirini tamamlayan üç kutu önerir.
 - **Önce sorar:** Her öneri önizlemedir. "Saklayayım mı?" sorusuna Evet denmeden kaydedilmez.
-- **Uydurmaz:** Tarihi ya da şehri söylemediysen kutu sana sorar.
+- **Uydurmaz:** Tarihi ya da şehri söylemediysen kutu sana sorar. Model bir tarih uydursa bile `ground` adımı onu siler.
 - **Defter:** Ne istediğin ve neye karar verdiğin saatiyle soldaki deftere yazılır; yenilemede kalır.
 - **Kutu kodu:** Her kutunun kenarında türünü ve sırasını gösteren bir kod vardır (GS01 geri sayım, LS02 liste).
 - **Birlikte olgunlaşır:** "geri sayıma ilerleme çubuğu ekle", "listeyi büyüt", "su sayacını mavi yap", "finali sil". Kalem düğmesi, kutuyu bugünkü hâline getiren istekleri sırayla gösterir.
@@ -68,7 +68,7 @@ Model HTML ya da kod üretmez. Katalogdan bir tür seçer ve alanlarını doldur
 
 | Komut | Kapsam | Sonuç (23 Aralık 2026) |
 |---|---|---|
-| `npm test` | 30 niyetlik golden set, metamorfik testler, 2000 rastgele ızgara işlemi, API hata yolları | 50/50 |
+| `npm test` | 30 niyetlik golden set, metamorfik testler, 2000 rastgele ızgara işlemi, API hata yolları | 51/51 |
 | `npm run e2e` | Z1–Z7 ve Z9'un tarayıcıda denenmesi, 3 ekran görüntüsü karşılaştırması | 20/20 |
 | `npm run eval` | Aynı golden set gerçek modelde | henüz çalıştırılmadı |
 

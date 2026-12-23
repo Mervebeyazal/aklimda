@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { apply, cleanBox, cleanState, COLS, EMPTY, freeSpot, isDate, overlaps, place, propose, safeUrl, TYPES } from '../public/core.js';
-import { findDate, fold, localPlan } from '../public/rules.js';
+import { findDate, fold, ground, localPlan } from '../public/rules.js';
 import { matches } from './golden/karsilastir.js';
 
 const golden = JSON.parse(readFileSync(new URL('./golden/niyetler.json', import.meta.url)));
@@ -102,4 +102,17 @@ test('tarih: sınır değerler', () => {
   assert.equal(d('yarın', '2026-12-31'), '2027-01-01'); assert.equal(d('salı'), '2026-12-29'); assert.equal(d('cumartesi'), '2026-12-26'); assert.equal(d('2 hafta sonra'), '2027-01-05');
   assert.equal(isDate('2027-13-01'), false);
   assert.equal(safeUrl('samsun.edu.tr'), 'https://samsun.edu.tr/');
+});
+
+test('model planı: söylenmeyen tarih ve şehir silinir, söylenen kalır', () => {
+  const plan = (box, op = 'create') => ({ ops: [{ op, id: 'k1', box: { ...box } }] });
+  const g = (p, s) => ground(p, s, golden.today).ops[0].box;
+  const cd = { type: 'gerisayim', title: 'x', date: '2026-12-30', time: '00:00' };
+  assert.deepEqual(g(plan(cd), 'Final haftamı planla'), { ...cd, date: '', time: '' });
+  assert.equal(g(plan(cd), 'Final 15 Ocak geri sayım koy').date, '2027-01-15', 'yanlış hesaplanan tarih düzeltilir');
+  assert.equal(g(plan({ ...cd, date: '2026-12-31' }), 'Yılbaşına geri sayım').date, '2026-12-31');
+  assert.equal(g(plan(cd, 'update'), 'finali mavi yap').date, null, 'güncellemede eski tarih korunur');
+  assert.equal(g(plan({ type: 'hava', city: 'İstanbul' }), 'Hava durumu').city, '');
+  assert.equal(g(plan({ type: 'hava', city: 'Samsun' }), "SAMSUN'da hava nasıl").city, 'Samsun');
+  assert.doesNotThrow(() => { ground(null, 'a', golden.today); ground({ ops: [null, 3] }, 'a', golden.today); });
 });

@@ -37,6 +37,21 @@ export function findDate(raw, today) {
   return null;
 }
 
+// Model planını isteğe bağlar: kullanıcının söylemediği tarih ve şehir kutuya giremez, kutu sorar.
+const TIMEY = /\d|yarin|bugun|bu ?gece|aksam|haftaya|hafta sonu|ay sonu|yil sonu|yilbasi|bayram|sevgililer|gelecek|onumuzdeki|sonra/;
+export function ground(plan, input, today) {
+  const raw = tidy(input), f = fold(raw), d = findDate(raw, today);
+  const says = d || TIMEY.test(f) || MONTHS.some((m) => f.includes(m));
+  for (const op of Array.isArray(plan?.ops) ? plan.ops : []) {
+    const b = op?.box;
+    if (!b || typeof b !== 'object') continue;
+    if (b.date) { if (d) b.date = d.date; else if (!says) { b.date = op.op === 'update' ? null : ''; b.time = op.op === 'update' ? null : ''; } }
+    if (b.time && !/\d/.test(f)) b.time = op.op === 'update' ? null : '';
+    if (b.city && !f.includes(fold(tidy(b.city)))) { b.city = op.op === 'update' ? null : ''; }
+  }
+  return plan;
+}
+
 const items = (s) => s.split(/,|;|\n| ve /i).map((x) => x.trim()).filter(Boolean);
 const cut = (raw, at, len) => (raw.slice(0, at) + ' ' + raw.slice(at + len)).replace(/\s+/g, ' ').trim();
 // Sade metinde eşleşen kelimeleri asıl metinden çıkarır.

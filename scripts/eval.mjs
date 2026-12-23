@@ -1,6 +1,7 @@
 // Golden seti gerçek modelde çalıştırır ve docs/AI_DEGERLENDIRME.md yazar. .env içinde GROQ_API_KEY gerekir.
 import { readFile, writeFile } from 'node:fs/promises';
 import { cleanState, EMPTY, propose } from '../public/core.js';
+import { ground } from '../public/rules.js';
 import { matches } from '../test/golden/karsilastir.js';
 try { process.loadEnvFile(new URL('../.env', import.meta.url)); } catch { /* ortam değişkeni de olur */ }
 const { default: handler } = await import('../api/plan.js');
@@ -23,7 +24,7 @@ async function ask(input, state) {
 }
 const rows = [];
 for (const [state, list] of [[EMPTY, golden.olustur], [board, golden.degistir]]) for (const { niyet, beklenen } of list) {
-  const r = await ask(niyet, state), ops = r.code === 200 ? propose(state, r.body, niyet) : [];
+  const r = await ask(niyet, state), ops = r.code === 200 ? propose(state, ground(r.body, niyet, golden.today), niyet) : [];
   const want = Array.isArray(beklenen) ? beklenen.map((box) => ({ op: 'create', box })) : [beklenen];
   const kind = ops.length === want.length && want.every((w, i) => w.op === ops[i].op && (w.id === undefined || w.id === ops[i].id) && (!w.box?.type || w.box.type === ops[i].box?.type));
   rows.push({ niyet, kind, field: kind && matches(fields(want), ops), ms: r.ms, tok: r.body?.usage?.total_tokens || 0, got: r.code === 200 ? ops.map((o) => o.op + (o.box ? ':' + o.box.type : '')).join(', ') || 'işlem yok' : 'HTTP ' + r.code });
