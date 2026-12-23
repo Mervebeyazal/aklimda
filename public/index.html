@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Kişisel asistan panosu. Aklındakini söyle, onayladığın kutu panoda kalsın.">
+<meta name="color-scheme" content="light dark">
+<title>Aklımda | Kişisel asistan panosu</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232f3b38'/%3E%3Crect x='4' y='7' width='24' height='8' fill='%23fbfaf4'/%3E%3Crect x='4' y='7' width='6' height='8' fill='%23e2532f'/%3E%3Crect x='4' y='18' width='24' height='8' fill='%23fbfaf4'/%3E%3Crect x='4' y='18' width='6' height='8' fill='%23f2b705'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<form id="login" hidden>
+  <div class="spine" aria-hidden="true">GİRİŞ</div>
+  <div class="fields">
+    <h1>Aklımda</h1>
+    <p>Kişisel asistan panon. Aklındakini söyle, onayladıkların burada kalsın.</p>
+    <label>Adın<input id="name" autocomplete="username" required maxlength="30"></label>
+    <label>Parola<input id="pass" type="password" autocomplete="current-password" required minlength="4" maxlength="100"></label>
+    <p id="login-msg" role="status"></p>
+    <button id="enter" class="yes">Panoyu aç</button>
+    <small>Panon bu tarayıcıda, parolanla şifrelenerek durur. Parolayı unutursan açılamaz.</small>
+  </div>
+</form>
+
+<div id="app" hidden>
+  <aside id="radio">
+    <div id="top">
+      <strong id="who"></strong>
+      <button id="undo" type="button">Geri al</button>
+      <details id="menu"><summary>Menü</summary><div>
+        <button id="export" type="button">Yedek indir</button>
+        <label class="btn">Yedek yükle<input id="import" type="file" accept="application/json,.json"></label>
+        <button id="out" type="button">Çıkış</button>
+      </div></details>
+    </div>
+    <span id="mode"></span>
+    <ol id="log" aria-label="Defter" tabindex="0"></ol>
+    <div id="target" hidden><div><b id="target-name"></b> kutusunu değiştiriyorsun <button id="untarget" type="button">Bırak</button></div><ol id="trail" aria-label="Bu kutuyu oluşturan istekler"></ol></div>
+    <div id="all" hidden><span></span><button id="all-yes" class="yes" type="button">Hepsini sakla</button><button id="all-no" type="button">Hiçbirini</button></div>
+    <div id="ideas" hidden><button type="button">Final 15 Ocak geri sayım koy</button><button type="button">Bugünkü yapılacaklarım: rapor, video, teslim</button><button type="button">Samsun hava durumu</button><button type="button">Vize haftamı planla</button></div>
+    <p id="say" role="status"></p>
+    <form id="ask">
+      <input id="q" maxlength="500" autocomplete="off" aria-label="Niyetin">
+      <div><button id="mic" type="button" aria-label="Sesle söyle" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+      <button id="go" class="yes">Ekle</button></div>
+    </form>
+  </aside>
+  <main id="scroll"><div id="canvas"><p id="blank" hidden>Pano boş.</p><i id="floor"></i></div></main>
+</div>
+<noscript>Bu sayfa JavaScript ile çalışır.</noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>

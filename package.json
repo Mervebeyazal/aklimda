@@ -1,0 +1,14 @@
+{
+  "name": "aklimda",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20.12" },
+  "scripts": {
+    "dev": "node dev.mjs",
+    "test": "node --test test/*.test.js",
+    "e2e": "playwright test",
+    "eval": "node scripts/eval.mjs"
+  },
+  "devDependencies": { "@playwright/test": "1.66.1" }
+}
